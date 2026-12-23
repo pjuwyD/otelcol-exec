@@ -46,7 +46,7 @@ func (execRcvr *execreceiverReceiver) Start(ctx context.Context, host component.
 			select {
 			case <-ticker.C:
 				execRcvr.logger.Info("Tick received, running Python script...")
-				output, err := runPythonScript(execRcvr.config.Script)
+				output, err := runPythonScript(execRcvr.config.Python, execRcvr.config.Script)
 				if err != nil {
 					execRcvr.logger.Error("Error running Python script", zap.Error(err))
 					continue
@@ -91,9 +91,8 @@ func (execRcvr *execreceiverReceiver) Start(ctx context.Context, host component.
 
 
 // runPythonScript runs the Python script and returns its output
-func runPythonScript(path string) (string, error) {
-	// Path to your Python script (adjust path as needed)
-	cmd := exec.Command("python3", path)
+func runPythonScript(python, script string) (string, error) {
+	cmd := exec.Command(python, script)
 
 	// Capture stdout and stderr
 	var out, stderr bytes.Buffer

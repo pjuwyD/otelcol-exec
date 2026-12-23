@@ -15,11 +15,13 @@ var (
 
 const (
 	defaultInterval = 1 * time.Minute
+	defaultPython   = "python3"
 )
 
 func createDefaultConfig() component.Config {
 	return &Config{
-		Interval: string(defaultInterval),
+		Interval: defaultInterval.String(),
+		Python:   defaultPython,
 	}
 }
 

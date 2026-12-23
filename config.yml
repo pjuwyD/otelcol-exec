@@ -5,6 +5,7 @@ receivers:
         endpoint: 0.0.0.0:4317
   execreceiver:
     interval: 1m
+    python: python3
     script: /path/to/metrics.py
 
 processors:

@@ -8,6 +8,10 @@
 *.so
 *.dylib
 
+# Collector builder and the collector it builds
+/ocb
+/otelcol-dev/otelcol-dev
+
 # Test binary, built with `go test -c`
 *.test
 
